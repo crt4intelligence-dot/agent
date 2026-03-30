@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RainySave · Integrations</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark"><span class="rain-icon">⛆</span></div>
+      <div class="logo-text">
+        <span class="logo-brand">RainySave</span>
+        <span class="logo-sub">AI Platform</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item"><span class="nav-icon">◈</span><span>Command Center</span></a>
+      <a href="agents.html" class="nav-item"><span class="nav-icon">⬡</span><span>Active Agents</span><span class="badge">6</span></a>
+      <a href="chat.html" class="nav-item"><span class="nav-icon">⌁</span><span>Chat Console</span></a>
+      <a href="integrations.html" class="nav-item active"><span class="nav-icon">⊕</span><span>Integrations</span></a>
+    </nav>
+    <div class="sidebar-status"><div class="status-pulse"></div><span>6 agents online</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Integrations</h1>
+        <span class="page-desc">Connect AI models and external services</span>
+      </div>
+      <div class="topbar-right">
+        <div class="system-time" id="systemTime"></div>
+        <div class="avatar">RS</div>
+      </div>
+    </header>
+
+    <!-- AI Models Section -->
+    <section class="section-title-row">
+      <h2 class="section-title">AI Model Providers</h2>
+      <span class="section-hint">Assign models to specific agents</span>
+    </section>
+
+    <div class="integrations-grid">
+      <div class="integration-card connected">
+        <div class="int-header">
+          <div class="int-logo gpt">GPT</div>
+          <div class="int-status-tag connected-tag">● Connected</div>
+        </div>
+        <div class="int-name">OpenAI GPT-4o</div>
+        <div class="int-desc">Used by ARIA (Marketing) and FLUX (Social Media). Most capable for creative tasks.</div>
+        <div class="int-agents">
+          <span class="int-agent-tag">ARIA</span>
+          <span class="int-agent-tag">FLUX</span>
+        </div>
+        <button class="int-btn manage">Manage</button>
+      </div>
+
+      <div class="integration-card connected">
+        <div class="int-header">
+          <div class="int-logo claude">CL</div>
+          <div class="int-status-tag connected-tag">● Connected</div>
+        </div>
+        <div class="int-name">Anthropic Claude 3.5</div>
+        <div class="int-desc">Powers NOVA (Analytics) and VEGA (Sales). Excellent at reasoning and data tasks.</div>
+        <div class="int-agents">
+          <span class="int-agent-tag">NOVA</span>
+          <span class="int-agent-tag">VEGA</span>
+        </div>
+        <button class="int-btn manage">Manage</button>
+      </div>
+
+      <div class="integration-card connected">
+        <div class="int-header">
+          <div class="int-logo gemini">GM</div>
+          <div class="int-status-tag connected-tag">● Connected</div>
+        </div>
+        <div class="int-name">Google Gemini Pro</div>
+        <div class="int-desc">Powers ECHO (Email Assistant). Superior for long-context and document tasks.</div>
+        <div class="int-agents">
+          <span class="int-agent-tag">ECHO</span>
+        </div>
+        <button class="int-btn manage">Manage</button>
+      </div>
+
+      <div class="integration-card connected">
+        <div class="int-header">
+          <div class="int-logo mistral">MX</div>
+          <div class="int-status-tag connected-tag">● Connected</div>
+        </div>
+        <div class="int-name">Mistral Large</div>
+        <div class="int-desc">Powers CORE (Operations). Fast, efficient model for workflow and automation tasks.</div>
+        <div class="int-agents">
+          <span class="int-agent-tag">CORE</span>
+        </div>
+        <button class="int-btn manage">Manage</button>
+      </div>
+
+      <div class="integration-card">
+        <div class="int-header">
+          <div class="int-logo llama">LL</div>
+          <div class="int-status-tag">○ Available</div>
+        </div>
+        <div class="int-name">Meta Llama 3.1</div>
+        <div class="int-desc">Open-source model. Ideal for on-premise deployments with data privacy requirements.</div>
+        <div class="int-agents"></div>
+        <button class="int-btn connect" onclick="toggleConnect(this)">Connect</button>
+      </div>
+
+      <div class="integration-card">
+        <div class="int-header">
+          <div class="int-logo perplexity">PX</div>
+          <div class="int-status-tag">○ Available</div>
+        </div>
+        <div class="int-name">Perplexity AI</div>
+        <div class="int-desc">Real-time web search model. Best for agents that need up-to-date information.</div>
+        <div class="int-agents"></div>
+        <button class="int-btn connect" onclick="toggleConnect(this)">Connect</button>
+      </div>
+    </div>
+
+    <!-- External Services -->
+    <section class="section-title-row" style="margin-top:2.5rem">
+      <h2 class="section-title">External Services</h2>
+      <span class="section-hint">Connect tools your agents can use</span>
+    </section>
+
+    <div class="integrations-grid">
+      <div class="integration-card connected">
+        <div class="int-header">
+          <div class="int-logo gmail">GM</div>
+          <div class="int-status-tag connected-tag">● Connected</div>
+        </div>
+        <div class="int-name">Gmail / Google Workspace</div>
+        <div class="int-desc">ECHO reads and drafts emails on your behalf. Auto-sorts and prioritizes inbox.</div>
+        <div class="int-agents"><span class="int-agent-tag">ECHO</span></div>
+        <button class="int-btn manage">Manage</button>
+      </div>
+
+      <div class="integration-card connected">
+        <div class="int-header">
+          <div class="int-logo shopify">SH</div>
+          <div class="int-status-tag connected-tag">● Connected</div>
+        </div>
+        <div class="int-name">Shopify</div>
+        <div class="int-desc">VEGA monitors stock levels, processes orders, and triggers restock alerts automatically.</div>
+        <div class="int-agents"><span class="int-agent-tag">VEGA</span></div>
+        <button class="int-btn manage">Manage</button>
+      </div>
+
+      <div class="integration-card connected">
+        <div class="int-header">
+          <div class="int-logo meta">MT</div>
+          <div class="int-status-tag connected-tag">● Connected</div>
+        </div>
+        <div class="int-name">Meta Business Suite</div>
+        <div class="int-desc">FLUX schedules posts to Facebook and Instagram, tracks engagement and ad performance.</div>
+        <div class="int-agents"><span class="int-agent-tag">FLUX</span></div>
+        <button class="int-btn manage">Manage</button>
+      </div>
+
+      <div class="integration-card">
+        <div class="int-header">
+          <div class="int-logo slack">SL</div>
+          <div class="int-status-tag">○ Available</div>
+        </div>
+        <div class="int-name">Slack</div>
+        <div class="int-desc">Allow agents to send updates, alerts, and reports directly to your Slack channels.</div>
+        <div class="int-agents"></div>
+        <button class="int-btn connect" onclick="toggleConnect(this)">Connect</button>
+      </div>
+
+      <div class="integration-card">
+        <div class="int-header">
+          <div class="int-logo hubspot">HS</div>
+          <div class="int-status-tag">○ Available</div>
+        </div>
+        <div class="int-name">HubSpot CRM</div>
+        <div class="int-desc">Sync VEGA with your CRM for lead scoring, pipeline management, and deal tracking.</div>
+        <div class="int-agents"></div>
+        <button class="int-btn connect" onclick="toggleConnect(this)">Connect</button>
+      </div>
+
+      <div class="integration-card">
+        <div class="int-header">
+          <div class="int-logo twitter">TW</div>
+          <div class="int-status-tag">○ Available</div>
+        </div>
+        <div class="int-name">X (Twitter)</div>
+        <div class="int-desc">Enable FLUX to manage your Twitter presence, schedule tweets, and monitor mentions.</div>
+        <div class="int-agents"></div>
+        <button class="int-btn connect" onclick="toggleConnect(this)">Connect</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script>
+    function toggleConnect(btn) {
+      const card = btn.closest('.integration-card');
+      const tag = card.querySelector('.int-status-tag');
+      if (btn.textContent === 'Connect') {
+        card.classList.add('connected');
+        tag.className = 'int-status-tag connected-tag';
+        tag.textContent = '● Connected';
+        btn.textContent = 'Manage';
+        btn.className = 'int-btn manage';
+      } else {
+        card.classList.remove('connected');
+        tag.className = 'int-status-tag';
+        tag.textContent = '○ Available';
+        btn.textContent = 'Connect';
+        btn.className = 'int-btn connect';
+      }
+    }
+  </script>
+</body>
+</html>

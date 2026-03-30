@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RainySave · AI Command Center</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <span class="rain-icon">⛆</span>
+      </div>
+      <div class="logo-text">
+        <span class="logo-brand">RainySave</span>
+        <span class="logo-sub">AI Platform</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">◈</span>
+        <span>Command Center</span>
+      </a>
+      <a href="agents.html" class="nav-item" data-page="agents">
+        <span class="nav-icon">⬡</span>
+        <span>Active Agents</span>
+        <span class="badge">6</span>
+      </a>
+      <a href="chat.html" class="nav-item" data-page="chat">
+        <span class="nav-icon">⌁</span>
+        <span>Chat Console</span>
+      </a>
+      <a href="integrations.html" class="nav-item" data-page="integrations">
+        <span class="nav-icon">⊕</span>
+        <span>Integrations</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-status">
+      <div class="status-pulse"></div>
+      <span>6 agents online</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Command Center</h1>
+        <span class="page-desc">Orchestrate your AI workforce</span>
+      </div>
+      <div class="topbar-right">
+        <div class="system-time" id="systemTime"></div>
+        <div class="avatar">RS</div>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Active Agents</div>
+        <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">2,847</div>
+        <div class="stat-label">Tasks Today</div>
+        <div class="stat-bar"><div class="stat-fill" style="width:72%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">99.2%</div>
+        <div class="stat-label">Uptime</div>
+        <div class="stat-bar"><div class="stat-fill" style="width:99%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">14ms</div>
+        <div class="stat-label">Avg Response</div>
+        <div class="stat-bar"><div class="stat-fill" style="width:45%"></div></div>
+      </div>
+    </div>
+
+    <!-- Agent Grid -->
+    <section class="section-title-row">
+      <h2 class="section-title">Your AI Agents</h2>
+      <span class="section-hint">Click an agent to open chat console</span>
+    </section>
+
+    <div class="agent-grid">
+      <div class="agent-card" data-agent="marketing" onclick="window.location.href='chat.html?agent=marketing'">
+        <div class="agent-glow"></div>
+        <div class="agent-header">
+          <div class="agent-icon" style="--clr:#f97316">📣</div>
+          <div class="agent-status online">●  ONLINE</div>
+        </div>
+        <h3 class="agent-name">ARIA</h3>
+        <p class="agent-role">Marketing Intelligence</p>
+        <p class="agent-desc">Campaign creation, audience targeting, brand voice, content strategy & performance insights.</p>
+        <div class="agent-footer">
+          <span class="agent-model">GPT-4o</span>
+          <span class="agent-tasks">482 tasks</span>
+        </div>
+      </div>
+
+      <div class="agent-card" data-agent="analytics" onclick="window.location.href='chat.html?agent=analytics'">
+        <div class="agent-glow"></div>
+        <div class="agent-header">
+          <div class="agent-icon" style="--clr:#06b6d4">📊</div>
+          <div class="agent-status online">●  ONLINE</div>
+        </div>
+        <h3 class="agent-name">NOVA</h3>
+        <p class="agent-role">Data Analytics</p>
+        <p class="agent-desc">Real-time dashboards, predictive modeling, KPI tracking & automated business reporting.</p>
+        <div class="agent-footer">
+          <span class="agent-model">Claude 3.5</span>
+          <span class="agent-tasks">901 tasks</span>
+        </div>
+      </div>
+
+      <div class="agent-card" data-agent="email" onclick="window.location.href='chat.html?agent=email'">
+        <div class="agent-glow"></div>
+        <div class="agent-header">
+          <div class="agent-icon" style="--clr:#a78bfa">✉️</div>
+          <div class="agent-status online">●  ONLINE</div>
+        </div>
+        <h3 class="agent-name">ECHO</h3>
+        <p class="agent-role">Email Assistant</p>
+        <p class="agent-desc">Reads, drafts, and sends emails on your behalf. Prioritizes inbox and handles follow-ups.</p>
+        <div class="agent-footer">
+          <span class="agent-model">Gemini Pro</span>
+          <span class="agent-tasks">337 tasks</span>
+        </div>
+      </div>
+
+      <div class="agent-card" data-agent="social" onclick="window.location.href='chat.html?agent=social'">
+        <div class="agent-glow"></div>
+        <div class="agent-header">
+          <div class="agent-icon" style="--clr:#ec4899">🌐</div>
+          <div class="agent-status online">●  ONLINE</div>
+        </div>
+        <h3 class="agent-name">FLUX</h3>
+        <p class="agent-role">Social Media Planner</p>
+        <p class="agent-desc">Schedules posts, crafts captions, monitors trends & manages multi-platform presence.</p>
+        <div class="agent-footer">
+          <span class="agent-model">GPT-4o</span>
+          <span class="agent-tasks">619 tasks</span>
+        </div>
+      </div>
+
+      <div class="agent-card" data-agent="sales" onclick="window.location.href='chat.html?agent=sales'">
+        <div class="agent-glow"></div>
+        <div class="agent-header">
+          <div class="agent-icon" style="--clr:#22c55e">💹</div>
+          <div class="agent-status online">●  ONLINE</div>
+        </div>
+        <h3 class="agent-name">VEGA</h3>
+        <p class="agent-role">Sales & Inventory</p>
+        <p class="agent-desc">Lead scoring, deal pipeline management, stock alerts & automated sales forecasting.</p>
+        <div class="agent-footer">
+          <span class="agent-model">Claude 3.5</span>
+          <span class="agent-tasks">374 tasks</span>
+        </div>
+      </div>
+
+      <div class="agent-card" data-agent="ops" onclick="window.location.href='chat.html?agent=ops'">
+        <div class="agent-glow"></div>
+        <div class="agent-header">
+          <div class="agent-icon" style="--clr:#fbbf24">⚙️</div>
+          <div class="agent-status online">●  ONLINE</div>
+        </div>
+        <h3 class="agent-name">CORE</h3>
+        <p class="agent-role">Operations Hub</p>
+        <p class="agent-desc">Workflow automation, task delegation, resource scheduling & cross-agent coordination.</p>
+        <div class="agent-footer">
+          <span class="agent-model">Mistral</span>
+          <span class="agent-tasks">134 tasks</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Access -->
+    <div class="quick-row">
+      <a href="chat.html" class="quick-btn primary">
+        <span>⌁</span> Open Chat Console
+      </a>
+      <a href="agents.html" class="quick-btn secondary">
+        <span>⬡</span> View Agent Network
+      </a>
+      <a href="integrations.html" class="quick-btn secondary">
+        <span>⊕</span> Manage Integrations
+      </a>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

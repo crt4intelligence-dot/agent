@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RainySave · Active Agents</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark"><span class="rain-icon">⛆</span></div>
+      <div class="logo-text">
+        <span class="logo-brand">RainySave</span>
+        <span class="logo-sub">AI Platform</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item"><span class="nav-icon">◈</span><span>Command Center</span></a>
+      <a href="agents.html" class="nav-item active"><span class="nav-icon">⬡</span><span>Active Agents</span><span class="badge">6</span></a>
+      <a href="chat.html" class="nav-item"><span class="nav-icon">⌁</span><span>Chat Console</span></a>
+      <a href="integrations.html" class="nav-item"><span class="nav-icon">⊕</span><span>Integrations</span></a>
+    </nav>
+    <div class="sidebar-status"><div class="status-pulse"></div><span>6 agents online</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Active Agents</h1>
+        <span class="page-desc">Live network topology & agent status</span>
+      </div>
+      <div class="topbar-right">
+        <div class="system-time" id="systemTime"></div>
+        <div class="avatar">RS</div>
+      </div>
+    </header>
+
+    <!-- Network Canvas -->
+    <div class="network-container">
+      <div class="network-header">
+        <span class="network-label">AGENT NETWORK · LIVE</span>
+        <div class="network-legend">
+          <span class="leg-item"><span class="leg-dot online-dot"></span> Online</span>
+          <span class="leg-item"><span class="leg-dot idle-dot"></span> Idle</span>
+          <span class="leg-item"><span class="leg-line-sample"></span> Connection</span>
+        </div>
+      </div>
+      <canvas id="networkCanvas"></canvas>
+      <div class="network-nodes" id="networkNodes">
+        <!-- Central node -->
+        <div class="net-node central" id="node-core" style="left:50%;top:50%;transform:translate(-50%,-50%)">
+          <div class="node-ring"></div>
+          <div class="node-body">
+            <span class="node-emoji">⛆</span>
+          </div>
+          <div class="node-label">RainySave<br><small>Hub</small></div>
+        </div>
+
+        <!-- Surrounding agents -->
+        <div class="net-node agent-node" id="node-marketing" style="left:50%;top:10%">
+          <div class="node-ring orange"></div>
+          <div class="node-body orange">📣</div>
+          <div class="node-label">ARIA<br><small>Marketing</small></div>
+          <div class="node-status-pill online">● ONLINE</div>
+        </div>
+
+        <div class="net-node agent-node" id="node-analytics" style="left:83%;top:28%">
+          <div class="node-ring cyan"></div>
+          <div class="node-body cyan">📊</div>
+          <div class="node-label">NOVA<br><small>Analytics</small></div>
+          <div class="node-status-pill online">● ONLINE</div>
+        </div>
+
+        <div class="net-node agent-node" id="node-email" style="left:83%;top:68%">
+          <div class="node-ring purple"></div>
+          <div class="node-body purple">✉️</div>
+          <div class="node-label">ECHO<br><small>Email</small></div>
+          <div class="node-status-pill online">● ONLINE</div>
+        </div>
+
+        <div class="net-node agent-node" id="node-social" style="left:50%;top:85%">
+          <div class="node-ring pink"></div>
+          <div class="node-body pink">🌐</div>
+          <div class="node-label">FLUX<br><small>Social</small></div>
+          <div class="node-status-pill online">● ONLINE</div>
+        </div>
+
+        <div class="net-node agent-node" id="node-sales" style="left:17%;top:68%">
+          <div class="node-ring green"></div>
+          <div class="node-body green">💹</div>
+          <div class="node-label">VEGA<br><small>Sales</small></div>
+          <div class="node-status-pill online">● ONLINE</div>
+        </div>
+
+        <div class="net-node agent-node" id="node-ops" style="left:17%;top:28%">
+          <div class="node-ring yellow"></div>
+          <div class="node-body yellow">⚙️</div>
+          <div class="node-label">CORE<br><small>Operations</small></div>
+          <div class="node-status-pill online">● ONLINE</div>
+        </div>
+      </div>
+
+      <!-- Data packets animation overlay -->
+      <div class="packets-overlay" id="packetsOverlay"></div>
+    </div>
+
+    <!-- Agent Detail Cards -->
+    <section class="section-title-row" style="margin-top:2rem">
+      <h2 class="section-title">Agent Details</h2>
+      <span class="section-hint">Real-time metrics</span>
+    </section>
+
+    <div class="agent-detail-grid">
+      <div class="detail-card">
+        <div class="dc-left">
+          <div class="dc-icon" style="--clr:#f97316">📣</div>
+          <div>
+            <div class="dc-name">ARIA — Marketing Intelligence</div>
+            <div class="dc-model">Powered by GPT-4o · Last active 2s ago</div>
+          </div>
+        </div>
+        <div class="dc-metrics">
+          <div class="dc-metric"><div class="dcm-val">482</div><div class="dcm-lbl">Tasks</div></div>
+          <div class="dc-metric"><div class="dcm-val">98%</div><div class="dcm-lbl">Success</div></div>
+          <div class="dc-metric"><div class="dcm-val">12ms</div><div class="dcm-lbl">Latency</div></div>
+        </div>
+        <div class="dc-status online-tag">ONLINE</div>
+      </div>
+
+      <div class="detail-card">
+        <div class="dc-left">
+          <div class="dc-icon" style="--clr:#06b6d4">📊</div>
+          <div>
+            <div class="dc-name">NOVA — Data Analytics</div>
+            <div class="dc-model">Powered by Claude 3.5 · Last active 1s ago</div>
+          </div>
+        </div>
+        <div class="dc-metrics">
+          <div class="dc-metric"><div class="dcm-val">901</div><div class="dcm-lbl">Tasks</div></div>
+          <div class="dc-metric"><div class="dcm-val">99%</div><div class="dcm-lbl">Success</div></div>
+          <div class="dc-metric"><div class="dcm-val">8ms</div><div class="dcm-lbl">Latency</div></div>
+        </div>
+        <div class="dc-status online-tag">ONLINE</div>
+      </div>
+
+      <div class="detail-card">
+        <div class="dc-left">
+          <div class="dc-icon" style="--clr:#a78bfa">✉️</div>
+          <div>
+            <div class="dc-name">ECHO — Email Assistant</div>
+            <div class="dc-model">Powered by Gemini Pro · Last active 4s ago</div>
+          </div>
+        </div>
+        <div class="dc-metrics">
+          <div class="dc-metric"><div class="dcm-val">337</div><div class="dcm-lbl">Tasks</div></div>
+          <div class="dc-metric"><div class="dcm-val">97%</div><div class="dcm-lbl">Success</div></div>
+          <div class="dc-metric"><div class="dcm-val">18ms</div><div class="dcm-lbl">Latency</div></div>
+        </div>
+        <div class="dc-status online-tag">ONLINE</div>
+      </div>
+
+      <div class="detail-card">
+        <div class="dc-left">
+          <div class="dc-icon" style="--clr:#ec4899">🌐</div>
+          <div>
+            <div class="dc-name">FLUX — Social Media Planner</div>
+            <div class="dc-model">Powered by GPT-4o · Last active 3s ago</div>
+          </div>
+        </div>
+        <div class="dc-metrics">
+          <div class="dc-metric"><div class="dcm-val">619</div><div class="dcm-lbl">Tasks</div></div>
+          <div class="dc-metric"><div class="dcm-val">96%</div><div class="dcm-lbl">Success</div></div>
+          <div class="dc-metric"><div class="dcm-val">15ms</div><div class="dcm-lbl">Latency</div></div>
+        </div>
+        <div class="dc-status online-tag">ONLINE</div>
+      </div>
+
+      <div class="detail-card">
+        <div class="dc-left">
+          <div class="dc-icon" style="--clr:#22c55e">💹</div>
+          <div>
+            <div class="dc-name">VEGA — Sales & Inventory</div>
+            <div class="dc-model">Powered by Claude 3.5 · Last active 6s ago</div>
+          </div>
+        </div>
+        <div class="dc-metrics">
+          <div class="dc-metric"><div class="dcm-val">374</div><div class="dcm-lbl">Tasks</div></div>
+          <div class="dc-metric"><div class="dcm-val">99%</div><div class="dcm-lbl">Success</div></div>
+          <div class="dc-metric"><div class="dcm-val">11ms</div><div class="dcm-lbl">Latency</div></div>
+        </div>
+        <div class="dc-status online-tag">ONLINE</div>
+      </div>
+
+      <div class="detail-card">
+        <div class="dc-left">
+          <div class="dc-icon" style="--clr:#fbbf24">⚙️</div>
+          <div>
+            <div class="dc-name">CORE — Operations Hub</div>
+            <div class="dc-model">Powered by Mistral · Last active 9s ago</div>
+          </div>
+        </div>
+        <div class="dc-metrics">
+          <div class="dc-metric"><div class="dcm-val">134</div><div class="dcm-lbl">Tasks</div></div>
+          <div class="dc-metric"><div class="dcm-val">100%</div><div class="dcm-lbl">Success</div></div>
+          <div class="dc-metric"><div class="dcm-val">9ms</div><div class="dcm-lbl">Latency</div></div>
+        </div>
+        <div class="dc-status online-tag">ONLINE</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/network.js"></script>
+</body>
+</html>

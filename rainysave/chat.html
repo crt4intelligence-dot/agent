@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RainySave · Chat Console</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="chat-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark"><span class="rain-icon">⛆</span></div>
+      <div class="logo-text">
+        <span class="logo-brand">RainySave</span>
+        <span class="logo-sub">AI Platform</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item" data-page="dashboard"><span class="nav-icon">◈</span><span>Command Center</span></a>
+      <a href="agents.html" class="nav-item" data-page="agents"><span class="nav-icon">⬡</span><span>Active Agents</span><span class="badge">6</span></a>
+      <a href="chat.html" class="nav-item active" data-page="chat"><span class="nav-icon">⌁</span><span>Chat Console</span></a>
+      <a href="integrations.html" class="nav-item" data-page="integrations"><span class="nav-icon">⊕</span><span>Integrations</span></a>
+    </nav>
+    <div class="sidebar-status"><div class="status-pulse"></div><span>6 agents online</span></div>
+  </aside>
+
+  <main class="main chat-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Chat Console</h1>
+        <span class="page-desc">Issue commands to your agents</span>
+      </div>
+      <div class="topbar-right">
+        <div class="system-time" id="systemTime"></div>
+        <div class="avatar">RS</div>
+      </div>
+    </header>
+
+    <div class="chat-layout">
+      <!-- Agent Selector -->
+      <aside class="agent-sidebar">
+        <div class="agent-sidebar-title">Select Agent</div>
+        <div class="agent-list">
+          <div class="agent-list-item active" data-agent="all" onclick="selectAgent(this, 'all')">
+            <div class="ali-icon" style="--clr:#64748b">🤖</div>
+            <div class="ali-info">
+              <div class="ali-name">All Agents</div>
+              <div class="ali-model">Broadcast</div>
+            </div>
+            <div class="ali-dot online"></div>
+          </div>
+          <div class="agent-list-item" data-agent="marketing" onclick="selectAgent(this, 'marketing')">
+            <div class="ali-icon" style="--clr:#f97316">📣</div>
+            <div class="ali-info">
+              <div class="ali-name">ARIA</div>
+              <div class="ali-model">Marketing · GPT-4o</div>
+            </div>
+            <div class="ali-dot online"></div>
+          </div>
+          <div class="agent-list-item" data-agent="analytics" onclick="selectAgent(this, 'analytics')">
+            <div class="ali-icon" style="--clr:#06b6d4">📊</div>
+            <div class="ali-info">
+              <div class="ali-name">NOVA</div>
+              <div class="ali-model">Analytics · Claude</div>
+            </div>
+            <div class="ali-dot online"></div>
+          </div>
+          <div class="agent-list-item" data-agent="email" onclick="selectAgent(this, 'email')">
+            <div class="ali-icon" style="--clr:#a78bfa">✉️</div>
+            <div class="ali-info">
+              <div class="ali-name">ECHO</div>
+              <div class="ali-model">Email · Gemini</div>
+            </div>
+            <div class="ali-dot online"></div>
+          </div>
+          <div class="agent-list-item" data-agent="social" onclick="selectAgent(this, 'social')">
+            <div class="ali-icon" style="--clr:#ec4899">🌐</div>
+            <div class="ali-info">
+              <div class="ali-name">FLUX</div>
+              <div class="ali-model">Social · GPT-4o</div>
+            </div>
+            <div class="ali-dot online"></div>
+          </div>
+          <div class="agent-list-item" data-agent="sales" onclick="selectAgent(this, 'sales')">
+            <div class="ali-icon" style="--clr:#22c55e">💹</div>
+            <div class="ali-info">
+              <div class="ali-name">VEGA</div>
+              <div class="ali-model">Sales · Claude</div>
+            </div>
+            <div class="ali-dot online"></div>
+          </div>
+          <div class="agent-list-item" data-agent="ops" onclick="selectAgent(this, 'ops')">
+            <div class="ali-icon" style="--clr:#fbbf24">⚙️</div>
+            <div class="ali-info">
+              <div class="ali-name">CORE</div>
+              <div class="ali-model">Ops · Mistral</div>
+            </div>
+            <div class="ali-dot online"></div>
+          </div>
+        </div>
+
+        <div class="suggested-title">Quick Commands</div>
+        <div class="suggested-list" id="suggestedList">
+          <button class="suggest-btn" onclick="insertSuggestion(this)">Generate weekly report</button>
+          <button class="suggest-btn" onclick="insertSuggestion(this)">Draft a campaign brief</button>
+          <button class="suggest-btn" onclick="insertSuggestion(this)">Check inventory levels</button>
+          <button class="suggest-btn" onclick="insertSuggestion(this)">Schedule social posts</button>
+          <button class="suggest-btn" onclick="insertSuggestion(this)">Summarize my inbox</button>
+        </div>
+      </aside>
+
+      <!-- Chat Area -->
+      <div class="chat-area">
+        <div class="chat-agent-header" id="chatAgentHeader">
+          <div class="cah-icon" id="cahIcon">🤖</div>
+          <div class="cah-info">
+            <div class="cah-name" id="cahName">All Agents</div>
+            <div class="cah-status">Broadcasting to all 6 agents</div>
+          </div>
+          <div class="cah-badge" id="cahBadge">BROADCAST</div>
+        </div>
+
+        <div class="messages" id="messages">
+          <div class="message system">
+            <div class="msg-bubble system-bubble">
+              ⛆ RainySave AI Platform initialized. All 6 agents are online and ready. Select an agent or broadcast to all.
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="input-wrapper">
+            <textarea id="chatInput" class="chat-input" placeholder="Issue a command to your agents..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+              <span>⌁</span>
+            </button>
+          </div>
+          <div class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
